@@ -142,7 +142,7 @@ export function GroupTripCard({ trip }: { trip: GroupTrip }) {
   const { lang, t } = useLanguage();
   const seats = seatStatus(trip.schedules);
   const photos = trip.gallery && trip.gallery.length > 0 ? trip.gallery : [trip.image];
-  // Fully booked, or every departure is closed / already past: the card is struck through and greyed out.
+  // Fully booked, or every departure is closed / already past: the card is greyed out.
   const ended = !!seats && (seats.tone === 'full' || seats.tone === 'closed');
   const seatText = !seats
     ? ''

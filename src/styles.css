@@ -1275,13 +1275,10 @@ html{scroll-padding-top:calc(var(--hdr-gap) + 104px)}
    To bring the faded second title back, delete this rule. */
 .region-tab[aria-pressed=false]{display:none}
 
-/* Group trip cards that are fully booked or whose date has passed: greyed out, text struck through */
+/* Group trip cards that are fully booked or whose date has passed: greyed out */
 .trip-ended .experience-image img{filter:grayscale(1) brightness(.85);opacity:.8}
 .trip-ended .experience-image::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.28);pointer-events:none;z-index:1}
 .trip-ended .trip-overlay{z-index:2}
-.trip-ended .experience-body h3 a,
-.trip-ended .trip-overlay-date,
-.trip-ended .trip-overlay-price{text-decoration:line-through;text-decoration-thickness:2px}
 .trip-ended .experience-body h3,
 .trip-ended .experience-body>p,
 .trip-ended .experience-meta{opacity:.6}
