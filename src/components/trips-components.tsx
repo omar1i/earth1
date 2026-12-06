@@ -142,6 +142,8 @@ export function GroupTripCard({ trip }: { trip: GroupTrip }) {
   const { lang, t } = useLanguage();
   const seats = seatStatus(trip.schedules);
   const photos = trip.gallery && trip.gallery.length > 0 ? trip.gallery : [trip.image];
+  // Fully booked, or every departure is closed / already past: the card is struck through and greyed out.
+  const ended = !!seats && (seats.tone === 'full' || seats.tone === 'closed');
   const seatText = !seats
     ? ''
     : seats.tone === 'full'
@@ -152,7 +154,7 @@ export function GroupTripCard({ trip }: { trip: GroupTrip }) {
           ? seats.left === 1 ? 'بقي مقعد واحد' : seats.left === 2 ? 'بقي مقعدان' : seats.left <= 10 ? `بقي ${seats.left} مقاعد` : `بقي ${seats.left} مقعدًا`
           : `${seats.left} ${seats.left === 1 ? 'seat' : 'seats'} left`;
   return (
-    <article className="experience-card">
+    <article className={ended ? 'experience-card trip-ended' : 'experience-card'}>
       {photos.length > 1 ? (
         // Several photos: a swipeable slideshow. Each photo is still a link to the trip page.
         <div className="experience-image has-slider">
