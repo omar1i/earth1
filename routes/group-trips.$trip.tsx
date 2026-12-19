@@ -103,7 +103,7 @@ function GroupTripDetail() {
               {lists.filter(([, items]) => items.length > 0).map(([title, items]) => (
                 <div className="detail-section" key={title}>
                   <h2>{title}</h2>
-                  <ul>{items.map((item, i) => <li key={i}>{item[lang]}</li>)}</ul>
+                  <ul className={items === trip.terms ? 'policy-list' : undefined}>{items.map((item, i) => <li key={i}>{item[lang]}</li>)}</ul>
                 </div>
               ))}
               <div className="detail-section">
