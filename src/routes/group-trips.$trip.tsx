@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from '@tanstack/react-router';
 import { ArrowUpRight, CalendarDays, Clock, MapPin, Tag, Users } from 'lucide-react';
-import { pageHead, bi, cancellationPolicy, tripRegion } from '@/lib/content';
+import { pageHead, bi, cancellationPolicy, tripRegion, tripDeposits } from '@/lib/content';
 import { loadCatalog } from '@/lib/catalog.functions';
 import { useCatalog } from '@/lib/catalog-context';
 import { useLanguage, headLang } from '@/lib/language';
@@ -112,7 +112,7 @@ function GroupTripDetail() {
                   // International trips follow the Terms & Conditions for International Trips (page /terms).
                   <p>
                     {t('Payment, cancellation and refund terms for international trips are set out in our ', 'شروط الدفع والإلغاء والاسترجاع للرحلات الدولية موضحة في ')}
-                    <Link className="text-link" to="/terms">{t('Terms & Conditions for International Trips', 'شروط وأحكام الرحلات الدولية')}</Link>.
+                    <Link className="text-link" to="/terms" search={{ trip: tripDeposits[trip.id] ? trip.id : undefined }}>{t('Terms & Conditions for International Trips', 'شروط وأحكام الرحلات الدولية')}</Link>.
                   </p>
                 ) : (
                   <>

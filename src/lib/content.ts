@@ -254,6 +254,8 @@ export type TermsSection = {title:Bilingual; blocks:TermsBlock[]};
 const tp = (en:string, ar:string): TermsBlock => ({kind:'p', text:bi(en,ar)});
 const tsub = (en:string, ar:string): TermsBlock => ({kind:'sub', text:bi(en,ar)});
 const tul = (...items:[string,string][]): TermsBlock => ({kind:'ul', items:items.map(([en,ar])=>bi(en,ar))});
+// Trips whose deposit differs from the default OMR 250 in the international terms. Key = trip slug.
+export const tripDeposits: Record<string, number> = { 'tanzania-women-trip': 500 };
 export const shortTripTerms: {title:Bilingual; sections:TermsSection[]} = {
   title: bi('Terms & Conditions for International Trips','\u0634\u0631\u0648\u0637\u0020\u0648\u0623\u062d\u0643\u0627\u0645\u0020\u0627\u0644\u0631\u062d\u0644\u0627\u062a\u0020\u0627\u0644\u062f\u0648\u0644\u064a\u0629'),
   sections: [
