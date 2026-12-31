@@ -54,7 +54,18 @@ function isAdminPath(pathname: string): boolean {
   );
 }
 
-export default {
+// Keep the whole site out of search engines. Delete this to let it be indexed again.
+function withNoIndex(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+const app = {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       // Make the Worker bindings (D1 "DB") and secrets reachable from server functions.
@@ -75,5 +86,11 @@ export default {
         headers: { "content-type": "text/html; charset=utf-8" },
       });
     }
+  },
+};
+
+export default {
+  async fetch(request: Request, env: unknown, ctx: unknown) {
+    return withNoIndex(await app.fetch(request, env, ctx));
   },
 };
